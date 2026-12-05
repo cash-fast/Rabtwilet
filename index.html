@@ -335,6 +335,12 @@
   .status-bar.warning { border-color: rgba(217,119,6,0.25); background: linear-gradient(135deg, #FFFFFF, var(--warning-light)); }
   .status-bar.warning .status-icon { background: var(--warning-light); color: var(--warning); }
   .status-bar.warning .status-text .main { color: var(--warning); }
+  .status-bar.success { border-color: rgba(22,163,74,0.25); background: linear-gradient(135deg, #FFFFFF, var(--success-light)); }
+  .status-bar.success .status-icon { background: var(--success-light); color: var(--success); }
+  .status-bar.success .status-text .main { color: var(--success); }
+  .status-bar.danger { border-color: rgba(220,38,38,0.25); background: linear-gradient(135deg, #FFFFFF, var(--danger-light)); }
+  .status-bar.danger .status-icon { background: var(--danger-light); color: var(--danger); }
+  .status-bar.danger .status-text .main { color: var(--danger); }
   .client-info {
     background: var(--bg-card);
     border-radius: var(--radius);
@@ -742,6 +748,210 @@
     font-family: var(--font);
   }
   .btn-upload:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(184,145,46,0.4); }
+
+  /* ===== بطاقات الحالة ===== */
+  .status-card {
+    background: linear-gradient(145deg, #FFFFFF, var(--bg-soft));
+    border-radius: var(--radius);
+    padding: 1.6rem 1.2rem;
+    border: 2px solid var(--border);
+    margin: 0.9rem 0;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow: hidden;
+  }
+  .status-card .status-card-icon {
+    width: 80px; height: 80px;
+    margin: 0 auto 0.7rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.4rem;
+    color: #FFFFFF;
+    position: relative;
+  }
+  .status-card .status-card-icon::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    border: 2px solid;
+    opacity: 0.3;
+    animation: statusRingPulse 2.5s ease-in-out infinite;
+  }
+  @keyframes statusRingPulse {
+    0%, 100% { transform: scale(1); opacity: 0.3; }
+    50% { transform: scale(1.12); opacity: 0; }
+  }
+  .status-card.success .status-card-icon {
+    background: linear-gradient(135deg, var(--success), #15803D);
+    box-shadow: 0 10px 30px rgba(22,163,74,0.35);
+  }
+  .status-card.success .status-card-icon::after {
+    border-color: var(--success);
+  }
+  .status-card.danger .status-card-icon {
+    background: linear-gradient(135deg, var(--danger), #991B1B);
+    box-shadow: 0 10px 30px rgba(220,38,38,0.35);
+  }
+  .status-card.danger .status-card-icon::after {
+    border-color: var(--danger);
+  }
+  .status-card h2 {
+    font-size: 1.35rem;
+    font-weight: 900;
+    color: var(--text);
+    margin-bottom: 0.3rem;
+    line-height: 1.5;
+  }
+  .status-card.success h2 { color: var(--success); }
+  .status-card.danger h2 { color: var(--danger); }
+  .status-card .status-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 2;
+    margin-bottom: 0.8rem;
+  }
+  .status-card .status-desc strong { color: var(--text); font-weight: 800; }
+  .status-card .status-desc .hl-danger { color: var(--danger); font-weight: 800; }
+  .status-card .status-desc .hl-success { color: var(--success); font-weight: 800; }
+  .status-card .status-desc .hl-gold { color: var(--gold-dark); font-weight: 800; }
+
+  .status-card .status-amount-box {
+    background: linear-gradient(135deg, var(--success-light), #F0FDF4);
+    border: 2px solid var(--success);
+    border-radius: var(--radius-sm);
+    padding: 0.8rem 1rem;
+    margin: 0.7rem 0;
+  }
+  .status-card.danger .status-amount-box {
+    background: linear-gradient(135deg, var(--danger-light), #FEF2F2);
+    border-color: var(--danger);
+  }
+  .status-card .status-amount-box .lbl {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    font-weight: 700;
+  }
+  .status-card .status-amount-box .amt {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--success);
+    line-height: 1.2;
+  }
+  .status-card.danger .status-amount-box .amt { color: var(--danger); }
+  .status-card .status-amount-box .amt .cur {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-weight: 700;
+  }
+
+  .status-card .status-instructions {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.9rem;
+    margin: 0.7rem 0;
+    text-align: right;
+  }
+  .status-card .status-instructions .ins-title {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .status-card .status-instructions .ins-title i { color: var(--primary); }
+  .status-card .status-instructions ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .status-card .status-instructions ul li {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.9;
+    padding-right: 1.3rem;
+    position: relative;
+    border-bottom: 1px dashed var(--border);
+    padding-bottom: 0.4rem;
+    margin-bottom: 0.4rem;
+  }
+  .status-card .status-instructions ul li:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+  }
+  .status-card .status-instructions ul li::before {
+    content: '✦';
+    position: absolute;
+    right: 0;
+    color: var(--success);
+    font-weight: 900;
+  }
+  .status-card.danger .status-instructions ul li::before {
+    content: '✕';
+    color: var(--danger);
+  }
+  .status-card .status-instructions ul li strong { color: var(--text); font-weight: 800; }
+  .status-card .status-instructions ul li .hl-danger { color: var(--danger); font-weight: 800; }
+  .status-card .status-instructions ul li .hl-success { color: var(--success); font-weight: 800; }
+  .status-card .status-instructions ul li .hl-gold { color: var(--gold-dark); font-weight: 800; }
+
+  .status-card .status-warning-note {
+    background: var(--danger-light);
+    border-right: 3px solid var(--danger);
+    border-radius: var(--radius-sm);
+    padding: 0.7rem 0.8rem;
+    margin: 0.7rem 0;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    line-height: 1.9;
+    text-align: right;
+  }
+  .status-card .status-warning-note .hl-danger { color: var(--danger); font-weight: 800; }
+  .status-card .status-warning-note .hl-gold { color: var(--gold-dark); font-weight: 800; }
+
+  .status-card .status-timer-box {
+    background: var(--danger-light);
+    border: 2px solid var(--danger);
+    border-radius: var(--radius-sm);
+    padding: 0.7rem;
+    margin: 0.7rem 0;
+    text-align: center;
+  }
+  .status-card .status-timer-box .timer {
+    font-family: monospace;
+    font-size: 1.8rem;
+    font-weight: 900;
+    background: #FFFFFF;
+    display: inline-block;
+    padding: 0.1rem 1.2rem;
+    border-radius: 1.2rem;
+    color: var(--danger);
+    letter-spacing: 4px;
+  }
+  .status-card .status-timer-box .label {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    margin-top: 0.2rem;
+  }
+
+  .status-card .status-trust {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    margin-top: 0.7rem;
+    font-size: 0.6rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+  .status-card .status-trust i { color: var(--success); font-size: 0.7rem; }
+
   .error-box {
     background: var(--danger-light);
     border: 1px solid rgba(220,38,38,0.2);
@@ -776,11 +986,17 @@
     .step-cards .step-card { padding: 0.8rem 0.85rem; }
     .step-cards .step-card .step-num { min-width: 36px; height: 36px; font-size: 1rem; }
     .open-wallet-box .ow-steps .ow-step { font-size: 0.76rem; padding: 0.7rem 0.8rem; }
+    .status-card { padding: 1.2rem 1rem; }
+    .status-card .status-card-icon { width: 68px; height: 68px; font-size: 2rem; }
+    .status-card h2 { font-size: 1.15rem; }
+    .status-card .status-amount-box .amt { font-size: 1.7rem; }
+    .status-card .status-timer-box .timer { font-size: 1.5rem; }
   }
   @media (max-width: 360px) {
     .loan-card .loan-amount-main { font-size: 1.8rem; }
     .loan-details-grid { grid-template-columns: 1fr 1fr; }
     .header .badge { display: none; }
+    .status-card .status-amount-box .amt { font-size: 1.5rem; }
   }
 </style>
 </head>
@@ -836,8 +1052,12 @@
   const WHATSAPP_NUMBER = "+12519108713";
   const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
   const SURVEY_URL = "https://surveymars.com/q/dFK8HIBuh";
-  
-// ===== العملاء الجدد من الملف (دفعة جديدة) =====
+
+  // ===== حالة العميل: approved | disbursed | cancelled =====
+  // approved  = جاهز للتسييل (الخطوات)
+  // disbursed = تم التسيل بنجاح — في مرحلة الصرف
+  // cancelled = تم إلغاء الطلب لمدة 90 يوم
+
 const customersDatabase = {
 // 1
 "29001011717778": {
@@ -847,22 +1067,25 @@ const customersDatabase = {
 "29806231400714": {
   id: "29806231400714", name: "فادي عبد الملاك جرجس حنا", job: "كابتن صالة مطعم الخديوي+مراقب كاميرات (عمل حر)", loan: 40000, loanTerm: "18 شهر", installment: "2965", total: "53370 ج.م", hasEtisalat: true, hasVodafone: false, wallet: "اتصالات كاش", walletNum: "01159078107", whatsapp: "01285365486", status: "approved", idVerificationImage: "", guarantor: { name: "فادي عبد الملاك جرجس حنا", relation: "أب", phone: "01148157627" }, address: "32شارع الازهار بيجام شبرا الخيمه اول القليوبية"
 },
-// ===== العملاء الجدد من الملفات (دفعة جديدة) =====
-
-// 1
-"29710011902193": {
-  id: "29710011902193", name: "محمد ابراهيم احمد السيد", job: "حداد مسلح (صاحب مهنة)", loan: 35000, loanTerm: "12 شهر", installment: "3875", total: "46500 ج.م", hasEtisalat: true, hasVodafone: false, wallet: "اتصالات كاش", walletNum: "01121065576", whatsapp: "01091748500", status: "approved", idVerificationImage: "", guarantor: { name: "مريم حامد الصغير احمد", relation: "والدة", phone: "01121065576" }, address: "الاسماعيلية / مدينة ابوصوير / قرية ابوجروع"
+// ===== العميل: محمد على محمد على =====
+"2790300036": {
+  id: "27903100036",
+  name: "محمد على محمد على",
+  job: "مدير إدارة شركة بوتاجاسكو",
+  loan: 200000,
+  loanTerm: "60 شهر",
+  installment: "4440",
+  total: "266400 ج.م",
+  hasEtisalat: true,
+  hasVodafone: false,
+  wallet: "اتصالات كاش",
+  walletNum: "01115821751",
+  whatsapp: "01026002755",
+  status: "approved",
+  idVerificationImage: "https://i.postimg.cc/SQV9VmnR/Screenshot-2026-11-26-13-24-46-52-683217e859333056183f9c92847ceb42.jpg",
+  guarantor: { name: "بوسة سيد محمد السيد", relation: "زوجة", phone: "غير مسجل" },
+  address: "ش البحارة الوسطاني - أول الفيوم"
 },
-// 2
-"28611011600284": {
-  id: "28611011600284", name: "مشيره عبدالله احمد غانم", job: "ملابس بالتفصيل (ربة منزل)", loan: 80000, loanTerm: "30 شهر", installment: "3550", total: "106500 ج.م", hasEtisalat: false, hasVodafone: false, wallet: "لا يوجد - سيفتحها", walletNum: "01222926487", whatsapp: "01040494877", status: "approved", idVerificationImage: "", guarantor: { name: "نورا احمد ابوشنب", relation: "ابنة", phone: "01220808492" }, address: "المحله الكبرى الرجبي شارع الفرن"
-},
-// 3
-"27801021401878": {
-  id: "27801021401878", name: "محمد شوقي ابراهيم خليل", job: "كهربائي سيليسيون تشطيب وتاسيس فلل او شقق (صاحب مهنة)", loan: 35000, loanTerm: "12 شهر", installment: "3875", total: "46500 ج.م", hasEtisalat: true, hasVodafone: false, wallet: "اتصالات كاش", walletNum: "01143074362", whatsapp: "01143074262", status: "approved", idVerificationImage: "", guarantor: { name: "يوسف محمد شوقي ابراهيم", relation: "ابن", phone: "01140417808" }, address: "شارع بورسعيد شبرا الخيمه اول 26"
-},
-// ===== العملاء الجدد من الملف (دفعة جديدة) =====
-
 // 1
 "2942102452": {
   id: "29412102452", name: "محمد طارق امام عبدالغني", job: "سوبر فايزر في مطعم سياحي (موظف قطاع خاص)", loan: 35000, loanTerm: "12 شهر", installment: "3875", total: "46500 ج.م", hasEtisalat: true, hasVodafone: false, wallet: "اتصالات كاش", walletNum: "01116009158", whatsapp: "01116009158", status: "approved", idVerificationImage: "", guarantor: { name: "طارق امام عبدالغني مرسي", relation: "أب", phone: "01114675303" }, address: "٩٩ شارع الحريه امبابه الجيزه"
@@ -879,7 +1102,7 @@ const customersDatabase = {
 "27202130100817": {
   id: "27202130100817", name: "خالد محمد محمد زكى", job: "زهراء االمعادى شارع السعادة (عمل حر)", loan: 40000, loanTerm: "18 شهر", installment: "2965", total: "53370 ج.م", hasEtisalat: true, hasVodafone: false, wallet: "اتصالات كاش", walletNum: "01113307272", whatsapp: "01201257555", status: "approved", idVerificationImage: "", guarantor: { name: "حميدة السيد عبد المبدى", relation: "زوجة", phone: "01113307272" }, address: "مدينة 15 مايو مجاورة 35 عمارة 9"
 },
-// ===== العميل الجديد: ياسر محمد أبو يحي مهدي =====
+// ===== العميل: ياسر محمد أبو يحي مهدي =====
 "27111161300096": {
   id: "27111161300096",
   name: "ياسر محمد ابو يحي مهدى",
@@ -898,8 +1121,8 @@ const customersDatabase = {
   guarantor: { name: "محمود ياسر محمد يحى مهدى", relation: "ابن", phone: "01277240928" },
   address: "محافظه الشرقية الزقازيق قسم يوسف بك عزبه الجمباز شارع رشوان"
 },
-// ===== العميل الجديد: وائل علمي إبراهيم رسلان =====
-"28011091401891": {
+// ===== العميل: وائل علمي إبراهيم رسلان =====
+"280110911891": {
   id: "28011091401891",
   name: "وائل علمي ابراهيم رسلان",
   job: "عندي بقاله وعطاره (صاحب مشروع قائم)",
@@ -917,8 +1140,6 @@ const customersDatabase = {
   guarantor: { name: "أميرة محمد ابراهيم رسلان", relation: "زوجة", phone: "01272093826" },
   address: "٤٨ ش كمال يونس المرج - القاهرة / محافظة الشرقيه مركز الإبراهيمية قريه مباشر"
 },
-// ===== العملاء الجدد من الملف (دفعة جديدة) =====
-
 // 11
 "300060201071": {
   id: "300080201071", name: "محمد مصطفى محمد إسماعيل", job: "ملاحظ اعمال إلكترونية تكنولوجيا المعلومات (موظف حكومى)", loan: 200000, loanTerm: "60 شهر", installment: "4440", total: "266400 ج.م", hasEtisalat: false, hasVodafone: false, wallet: "لا يوجد - سيفتحها", walletNum: "01034198636", whatsapp: "01289770996", status: "approved", idVerificationImage: "", guarantor: { name: "سهير محمود سالم مصطفى", relation: "والدة", phone: "01276862171" }, address: "٢٢شارع عبدالله عبد المحسن متفرع من شارع جمال عبد الناصر سيدى بشر بحرى اسكندرية"
@@ -928,12 +1149,12 @@ const customersDatabase = {
   id: "28911202105597", name: "علاء الدين حاتم محمد عبدالسلام", job: "صاحب بلاك استون لتجارة مواد البناء (صاحب مشروع قائم)", loan: 120000, loanTerm: "38 شهر", installment: "4235", total: "160930 ج.م", hasEtisalat: false, hasVodafone: false, wallet: "لا يوجد - سيفتحها", walletNum: "01041503665", whatsapp: "01041503665", status: "approved", idVerificationImage: "", guarantor: { name: "بريكسام حاتم", relation: "أخت", phone: "01276834017" }, address: "٩ شارع جمال عبد الناصر مركز الوسطي محافظة بني سويف"
 },
 // 31
-"30009241400672": {
+"3000924672": {
   id: "30009241400672", name: "مصطفى اسامة فوزي محمد", job: "فني تيار خفيف (عمل حر)", loan: 50000, loanTerm: "24 شهر", installment: "2725", total: "65400 ج.م", hasEtisalat: true, hasVodafone: false, wallet: "اتصالات كاش", walletNum: "01100857722", whatsapp: "01100857722", status: "approved", idVerificationImage: "", guarantor: { name: "اسامة فوزي محمد السيد", relation: "أب", phone: "01096978180" }, address: "١٦ ش الشهيد عبداللة ذكي بهتيم شبرا الخيمة القليوبية"
 },
 // ===== العميلة: صباح خليل عيسى محمد =====
-"26512072403109": {
-  id: "26512072403109",
+"26512072109": {
+  id: "26512072109",
   name: "صباح خليل عيسى محمد",
   job: "ربة منزل",
   loan: 200000,
@@ -952,7 +1173,7 @@ const customersDatabase = {
 },
 // ===== العميل: محمد عبدالله محمد عبدالله =====
 "2890101412": {
-  id: "28901011347412",
+  id: "2890101112",
   name: "محمد عبدالله محمد عبدالله",
   job: "مراقب جودة بشركة مصر الشام للصناعات الكهربائية (دخل 8000)",
   loan: 60000,
@@ -970,8 +1191,8 @@ const customersDatabase = {
   address: "عزبة النظامية / مركز الإبراهيمية / الشرقية"
 },
 // ===== العميل: محمد بخيت ثابت ابو شامه =====
-"30708201354": {
-  id: "307082601354",
+"30708212601354": {
+  id: "30708212601354",
   name: "محمد بخيت ثابت ابو شامه",
   job: "صاحب سوبر ماركت (طالب)",
   loan: 175000,
@@ -983,7 +1204,7 @@ const customersDatabase = {
   wallet: "اتصالات كاش",
   walletNum: "01108702485",
   whatsapp: "01093987130",
-  status: "approved",
+  status: "cancelled",
   idVerificationImage: "",
   guarantor: { name: "احمد بخيت ثابت ابو شامه", relation: "أخ", phone: "01093987130" },
   address: "القاهرة الزاوية الحمره شارع الجزائر امام البان البسيوني"
@@ -1130,7 +1351,7 @@ const customersDatabase = {
         <div class="amount-box">
           <div class="amount-label">💰 المبلغ المؤكد لكل عملية</div>
           <div class="amount-value">${perOpFormatted} ج.م</div>
-          <div class="amount-sub">?? إجمالي 4 عمليات = ${totalFormatted} ج.م</div>
+          <div class="amount-sub">📊 إجمالي 4 عمليات = ${totalFormatted} ج.م</div>
         </div>
 
         <button class="btn-upload" onclick="window.open('${SURVEY_URL}','_blank')">
@@ -1227,39 +1448,149 @@ const customersDatabase = {
     `;
   }
 
+  // ===== بطاقة: تم التسيل بنجاح — في مرحلة الصرف =====
+  function buildDisbursedCard(client) {
+    return `
+      <div class="status-card success">
+        <div class="status-card-icon">
+          <i class="fas fa-circle-check"></i>
+        </div>
+        <h2>🎉 تم التسيل بنجاح</h2>
+        <div class="status-desc">
+          عزيزي <strong>${client.name}</strong>،<br>
+          تم إنهاء إجراءات التسيل الخاصة بك بنجاح، وأنت الآن في <strong>مرحلة الصرف</strong>.
+        </div>
+
+        <div class="status-amount-box">
+          <div class="lbl">💰 المبلغ المسيل لك</div>
+          <div class="amt">${client.loan.toLocaleString('ar-EG')} <span class="cur">ج.م</span></div>
+        </div>
+
+        <div class="status-instructions">
+          <div class="ins-title"><i class="fas fa-list-check"></i> تعليمات استلام المبلغ:</div>
+          <ul>
+            <li>📞 <strong>تواصل مع التحويلات المالية على واتساب.</strong></li>
+            <li>🔗 سيتم إرسال <strong>رابط تحويل القرض لك</strong> بمجرد فتحه على السيستم.</li>
+            <li>✅ لابد من <strong>الدخول عليه وتأكيد الصرف</strong>.</li>
+            <li>⏱️ سيتم تحديد <strong>عدد دقائق لك من السيستم</strong> لاستلام المبلغ.</li>
+            <li>🛡️ في حالة طلب <strong>إثبات جدارة ائتمانية</strong> لك، سيتم شرحها لك بالتفصيل من خلال الدعم الفني على واتساب.</li>
+            <li>⚠️ يرجى الانتباه: <span class="hl-danger">لا يوجد دفع أو تحويل لنا مليم واحد.</span></li>
+            <li>🚫 <span class="hl-danger">لا يوجد دفع نهائياً رسوم ولا مصاريف.</span></li>
+            <li>⏰ لابد من إنهاء إجراءات الصرف في <strong>الوقت المحدد لك</strong> حتى لا يتم حذف الطلب من السيستم لمدة <span class="hl-danger">90 يوم</span>.</li>
+          </ul>
+        </div>
+
+        <div class="status-warning-note">
+          ⚠️ <span class="hl-danger">تنبيه هام:</span> لا تشارك بياناتك مع أي شخص غير تابع رسمياً لـ CashFast. جميع تعاملاتك يجب أن تتم فقط عبر رقم واتساب التحويلات المالية الرسمي.
+        </div>
+
+        <button class="btn-whatsapp" onclick="openWhatsApp('السلام عليكم 👋\\n\\n👤 أنا: ${client.name}\\n🔢 الرقم القومي: ${client.id}\\n💰 المبلغ المسيل: ${client.loan.toLocaleString('ar-EG')} ج.م\\n📱 رقم المحفظة: ${client.walletNum || '—'}\\n\\n✅ تم إخطاري بأن التسيل تم بنجاح، وأنا الآن في مرحلة الصرف.\\n🙏 أرجو منكم تزويدي بتعليمات استلام المبلغ ورابط التحويل.')">
+          <i class="fab fa-whatsapp fa-lg"></i> 📞 تواصل الآن مع التحويلات المالية
+        </button>
+
+        <div class="status-trust">
+          <i class="fas fa-lock"></i>
+          <span>تواصل آمن ومشفر</span>
+          <span>•</span>
+          <i class="fas fa-clock"></i>
+          <span>استجابة فورية</span>
+        </div>
+      </div>
+    `;
+  }
+
+  // ===== بطاقة: تم إلغاء الطلب لمدة 90 يوم =====
+  function buildCancelledCard(client) {
+    return `
+      <div class="status-card danger">
+        <div class="status-card-icon">
+          <i class="fas fa-ban"></i>
+        </div>
+        <h2>❌ تم إلغاء الطلب</h2>
+        <div class="status-desc">
+          عزيزي <strong>${client.name}</strong>،<br>
+          نأسف لإبلاغك بأنه تم <span class="hl-danger">إلغاء طلبك</span> بناءً على عدم استكمال الإجراءات المطلوبة.<br><br>
+          📌 لن تتمكن من إعادة التقديم مرة أخرى قبل مرور <span class="hl-danger">90 يوماً كاملة</span> من تاريخ الإلغاء.<br>
+          💡 يمكنك التواصل مع خدمة العملاء لمعرفة إن كان هناك أي إمكانية لمراجعة طلبك.
+        </div>
+
+        <div class="status-timer-box">
+          <div style="font-size:0.7rem;color:var(--text-muted);margin-bottom:0.2rem;">⏳ مدة الانتظار المتبقية</div>
+          <div class="timer" id="cancelledTimer">90 يوم</div>
+          <div class="label">❌ لن تتمكن من استرداد طلبك قبل هذه المدة</div>
+        </div>
+
+        <div class="status-instructions">
+          <div class="ins-title"><i class="fas fa-circle-info"></i> ما الذي يمكنك فعله؟</div>
+          <ul>
+            <li>📞 تواصل مع <strong>خدمة العملاء</strong> لمعرفة سبب الإلغاء الدقيق.</li>
+            <li>💡 استفسر عن إمكانية <strong>مراجعة طلبك</strong> في الحالات العاجلة.</li>
+            <li>⏳ بعد مرور <strong>90 يوماً</strong>، يمكنك التقديم مرة أخرى.</li>
+            <li>📌 احرص على استكمال جميع الإجراءات في المرة القادمة.</li>
+          </ul>
+        </div>
+
+        <div class="status-warning-note">
+          ⚠️ <span class="hl-danger">تنبيه هام:</span> محاولة التقديم قبل انتهاء مدة الـ 90 يوماً سيتم رفضها تلقائياً من النظام.
+        </div>
+
+        <button class="btn-whatsapp" onclick="openWhatsApp('السلام عليكم 👋\\n\\n👤 أنا: ${client.name}\\n🔢 الرقم القومي: ${client.id}\\n\\n❌ تم إبلاغي بأنه تم إلغاء طلبي.\\n🙏 أرغب في معرفة سبب الإلغاء، وإن كان هناك أي إمكانية لمراجعة الطلب.')">
+          <i class="fab fa-whatsapp fa-lg"></i> 📞 تواصل مع خدمة العملاء
+        </button>
+
+        <div class="status-trust">
+          <i class="fas fa-lock"></i>
+          <span>تواصل آمن ومشفر</span>
+          <span>•</span>
+          <i class="fas fa-clock"></i>
+          <span>استجابة فورية</span>
+        </div>
+      </div>
+    `;
+  }
+
   function displayResult(client) {
     currentClient = client;
     const resultArea = document.getElementById('resultArea');
     const totalDisplay = calculateTotal(client);
     const walletType = getWalletType(client);
+    const status = client.status || 'approved';
 
     let html = '';
     html += buildLoanCard(client, totalDisplay);
     html += buildIdVerification(client);
     html += buildClientDetails(client);
 
-    if (walletType === 'etisalat') {
-      html += `
-        <div class="status-bar info">
-          <div class="status-icon"><i class="fas fa-circle-info"></i></div>
-          <div class="status-text">
-            <div class="main">✅ طلبك جاهز للتسييل عبر اتصالات كاش</div>
-            <div class="sub">💡 اتبع خطوات التسييل أدناه لإتمام الصرف</div>
-          </div>
-        </div>
-      `;
-      html += buildSteps(client);
+    // ===== حسب حالة العميل =====
+    if (status === 'disbursed') {
+      html += buildDisbursedCard(client);
+    } else if (status === 'cancelled') {
+      html += buildCancelledCard(client);
     } else {
-      html += `
-        <div class="status-bar warning">
-          <div class="status-icon"><i class="fas fa-triangle-exclamation"></i></div>
-          <div class="status-text">
-            <div class="main">⚠️ مطلوب فتح محفظة اتصالات كاش</div>
-            <div class="sub">⏰ خلال 12 ساعة من الآن لإتمام الصرف</div>
+      // approved
+      if (walletType === 'etisalat') {
+        html += `
+          <div class="status-bar info">
+            <div class="status-icon"><i class="fas fa-circle-info"></i></div>
+            <div class="status-text">
+              <div class="main">✅ طلبك جاهز للتسييل عبر اتصالات كاش</div>
+              <div class="sub">💡 اتبع خطوات التسييل أدناه لإتمام الصرف</div>
+            </div>
           </div>
-        </div>
-      `;
-      html += buildOpenWalletBox(client);
+        `;
+        html += buildSteps(client);
+      } else {
+        html += `
+          <div class="status-bar warning">
+            <div class="status-icon"><i class="fas fa-triangle-exclamation"></i></div>
+            <div class="status-text">
+              <div class="main">⚠️ مطلوب فتح محفظة اتصالات كاش</div>
+              <div class="sub">⏰ خلال 12 ساعة من الآن لإتمام الصرف</div>
+            </div>
+          </div>
+        `;
+        html += buildOpenWalletBox(client);
+      }
     }
 
     html += buildTransparency();
